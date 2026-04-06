@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertentes de Inovação Organizacional – Embrapa OE08 e OE09</title>
+    <style>
+        :root {
+            --green-dark: #1a5c2e;
+            --green-medium: #2e7d32;
+            --green-light: #4caf50;
+            --green-pale: #e8f5e9;
+            --green-accent: #a5d6a7;
+            --blue-dark: #1565c0;
+            --blue-medium: #1e88e5;
+            --blue-light: #e3f2fd;
+            --orange-dark: #e65100;
+            --orange-medium: #fb8c00;
+            --orange-light: #fff3e0;
+            --purple-dark: #6a1b9a;
+            --purple-light: #f3e5f5;
+            --teal-dark: #00695c;
+            --teal-light: #e0f2f1;
+            --red-dark: #c62828;
+            --red-light: #ffebee;
+            --pink-dark: #ad1457;
+            --pink-light: #fce4ec;
+            --gray-50: #fafafa;
+            --gray-100: #f5f5f5;
+            --gray-200: #eeeeee;
+            --gray-300: #e0e0e0;
+            --gray-600: #757575;
+            --gray-800: #424242;
+            --gray-900: #212121;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-medium) 50%, var(--green-light) 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.92;
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header .date-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 5px 18px;
+            font-size: 0.85em;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        /* ===== OE SECTION ===== */
+        .oe-section {
+            margin-bottom: 60px;
+        }
+
+        .oe-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            padding: 20px 28px;
+            border-radius: 14px;
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .oe-header.oe08 {
+            background: linear-gradient(135deg, #1565c0, #1e88e5);
+        }
+
+        .oe-header.oe09 {
+            background: linear-gradient(135deg, var(--green-dark), var(--green-medium));
+        }
+
+        .oe-header .oe-icon {
+            font-size: 2em;
+            flex-shrink: 0;
+        }
+
+        .oe-header h2 {
+            font-size: 1.6em;
+            font-weight: 700;
+        }
+
+        .oe-description {
+            background: white;
+            border-radius: 0 0 14px 14px;
+            padding: 18px 28px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+            font-size: 0.95em;
+            color: var(--gray-600);
+            border-left: 4px solid var(--gray-300);
+        }
+
+        /* ===== VERTENTE CARD ===== */
+        .vertente-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 35px;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .vertente-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .vertente-title-bar {
+            padding: 20px 28px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .vertente-title-bar .v-number {
+            background: rgba(255,255,255,0.25);
+            border-radius: 10px;
+            padding: 6px 14px;
+            font-weight: 800;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .vertente-title-bar h3 {
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+
+        /* Color variants for OE08 vertentes */
+        .v-oe08-1 .vertente-title-bar { background: linear-gradient(135deg, #1565c0, #42a5f5); }
+        .v-oe08-2 .vertente-title-bar { background: linear-gradient(135deg, #0277bd, #29b6f6); }
+
+        /* Color variants for OE09 vertentes */
+        .v-oe09-1 .vertente-title-bar { background: linear-gradient(135deg, #2e7d32, #66bb6a); }
+        .v-oe09-2 .vertente-title-bar { background: linear-gradient(135deg, #00695c, #26a69a); }
+        .v-oe09-3 .vertente-title-bar { background: linear-gradient(135deg, #e65100, #ffa726); }
+        .v-oe09-4 .vertente-title-bar { background: linear-gradient(135deg, #6a1b9a, #ab47bc); }
+        .v-oe09-5 .vertente-title-bar { background: linear-gradient(135deg, #ad1457, #ec407a); }
+
+        .vertente-description {
+            padding: 16px 28px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            font-size: 0.93em;
+            color: var(--gray-600);
+            font-style: italic;
+        }
+
+        /* ===== TABLE ===== */
+        .vertente-table-wrapper {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .vertente-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.9em;
+        }
+
+        .vertente-table thead th {
+            padding: 14px 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.82em;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 2px solid var(--gray-300);
+        }
+
+        .vertente-table thead th:first-child {
+            width: 40px;
+            text-align: center;
+        }
+
+        .vertente-table thead th:nth-child(2) {
+            width: 48%;
+        }
+
+        .vertente-table thead th:nth-child(3) {
+            width: 48%;
+        }
+
+        /* Color-coded headers */
+        .v-oe08-1 .vertente-table thead th { color: #1565c0; border-bottom-color: #90caf9; }
+        .v-oe08-2 .vertente-table thead th { color: #0277bd; border-bottom-color: #81d4fa; }
+        .v-oe09-1 .vertente-table thead th { color: #2e7d32; border-bottom-color: #a5d6a7; }
+        .v-oe09-2 .vertente-table thead th { color: #00695c; border-bottom-color: #80cbc4; }
+        .v-oe09-3 .vertente-table thead th { color: #e65100; border-bottom-color: #ffcc80; }
+        .v-oe09-4 .vertente-table thead th { color: #6a1b9a; border-bottom-color: #ce93d8; }
+        .v-oe09-5 .vertente-table thead th { color: #ad1457; border-bottom-color: #f48fb1; }
+
+        .vertente-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        .vertente-table tbody tr:hover {
+            background-color: var(--gray-50);
+        }
+
+        .vertente-table tbody td {
+            padding: 16px 18px;
+            vertical-align: top;
+            border-bottom: 1px solid var(--gray-200);
+            line-height: 1.65;
+        }
+
+        .vertente-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .vertente-table tbody td:first-child {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--gray-600);
+        }
+
+        /* Row number badges */
+        .row-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 0.82em;
+            font-weight: 700;
+            color: white;
+        }
+
+        .v-oe08-1 .row-num { background: #1565c0; }
+        .v-oe08-2 .row-num { background: #0277bd; }
+        .v-oe09-1 .row-num { background: #2e7d32; }
+        .v-oe09-2 .row-num { background: #00695c; }
+        .v-oe09-3 .row-num { background: #e65100; }
+        .v-oe09-4 .row-num { background: #6a1b9a; }
+        .v-oe09-5 .row-num { background: #ad1457; }
+
+        .cell-title {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.92em;
+        }
+
+        .v-oe08-1 .cell-title { color: #1565c0; }
+        .v-oe08-2 .cell-title { color: #0277bd; }
+        .v-oe09-1 .cell-title { color: #2e7d32; }
+        .v-oe09-2 .cell-title { color: #00695c; }
+        .v-oe09-3 .cell-title { color: #e65100; }
+        .v-oe09-4 .cell-title { color: #6a1b9a; }
+        .v-oe09-5 .cell-title { color: #ad1457; }
+
+        /* ===== ODS TAGS ===== */
+        .ods-bar {
+            padding: 12px 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            border-top: 1px solid var(--gray-200);
+            background: var(--gray-50);
+        }
+
+        .ods-bar .label {
+            font-size: 0.78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-600);
+            margin-right: 4px;
+        }
+
+        .ods-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+            color: white;
+        }
+
+        .ods-2 { background: #DDA63A; }
+        .ods-4 { background: #C5192D; }
+        .ods-5 { background: #FF3A21; }
+        .ods-9 { background: #FD6925; }
+        .ods-13 { background: #3F7E44; }
+        .ods-15 { background: #56C02B; }
+        .ods-16 { background: #00689D; }
+        .ods-17 { background: #19486A; }
+
+        /* ===== FOOTER NOTE ===== */
+        .footer-note {
+            background: white;
+            border-radius: 14px;
+            padding: 24px 28px;
+            box-shadow: var(--shadow-sm);
+            margin-top: 40px;
+            border-left: 5px solid var(--green-medium);
+            font-size: 0.9em;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .footer-note strong {
+            color: var(--gray-800);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .header { padding: 30px 20px; }
+            .header h1 { font-size: 1.5em; }
+            .oe-header h2 { font-size: 1.2em; }
+            .vertente-title-bar h3 { font-size: 1em; }
+            .vertente-table { font-size: 0.82em; }
+            .vertente-table tbody td { padding: 12px 10px; }
+        }
+
+        @media print {
+            body { background: white; }
+            .header { background: var(--green-dark) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .vertente-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+            .oe-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .vertente-title-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .row-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .ods-tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- =============== HEADER =============== -->
+<div class="header">
+    <h1>Vertentes de Inovação Organizacional</h1>
+    <div class="subtitle">Problemas / Oportunidades e Desafios de Inovação vinculados aos Objetivos Estratégicos OE 08 e OE 09 do VII Plano Diretor da Embrapa</div>
+    <div class="date-badge">01 de Abril de 2026</div>
+</div>
+
+<div class="container">
+
+    <!-- ================================================================== -->
+    <!--  OE 08 – TRANSFORMAÇÃO DIGITAL                                      -->
+    <!-- ================================================================== -->
+    <section class="oe-section">
+        <div class="oe-header oe08">
+            <div class="oe-icon">&#9889;</div>
+            <h2>OE 08 – Transformação Digital</h2>
+        </div>
+        <div class="oe-description">
+            Ampliar a transformação digital na Embrapa a partir da governança de dados e da tecnologia da informação, aumentando a capacidade colaborativa dos empregados nos processos de geração, compartilhamento e uso do conhecimento na era digital.
+        </div>
+
+        <!-- ===== VERTENTE 01 – OE08 ===== -->
+        <div class="vertente-card v-oe08-1">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 01</span>
+                <h3>Governança de Dados e Inteligência Artificial em Escala</h3>
+            </div>
+            <div class="vertente-description">
+                Implementar uma governança de dados robusta e soluções de Inteligência Artificial em escala, aumentando a capacidade colaborativa e analítica para subsidiar políticas públicas e fortalecer o processo de inteligência estratégica em PD&I.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Fragmentação e baixa qualidade das bases de dados</span>
+                                Ausência de uma política corporativa unificada de governança de dados, resultando em bases fragmentadas, duplicadas e com baixa qualidade, o que compromete análises estratégicas e a tomada de decisão.
+                            </td>
+                            <td>
+                                <span class="cell-title">Arquitetura corporativa de dados federada</span>
+                                Desenhar e implantar uma arquitetura corporativa de dados (data mesh/data fabric) com catálogo centralizado, padrões de metadados e indicadores de qualidade que permita a integração federada das bases de todas as Unidades da Embrapa.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Volume crescente de dados sem capacidade analítica</span>
+                                Crescente volume de dados gerados pela pesquisa agropecuária (sensores, imagens de satélite, genômica, fenômica) sem capacidade analítica instalada para transformá-los em conhecimento acionável.
+                            </td>
+                            <td>
+                                <span class="cell-title">Plataformas de IA como serviço (MLaaS) interno</span>
+                                Desenvolver e disponibilizar plataformas de IA e aprendizado de máquina como serviço interno, com pipelines automatizados de ingestão, treinamento e implantação de modelos, reduzindo a barreira técnica para pesquisadores de diferentes áreas.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Insuficiência de competências em ciência de dados e IA</span>
+                                Insuficiência de competências internas em ciência de dados e IA, gerando dependência de consultorias externas e limitando a soberania tecnológica da Empresa sobre seus próprios dados.
+                            </td>
+                            <td>
+                                <span class="cell-title">Programa de formação em IA e ciência de dados</span>
+                                Criar um programa estruturado de formação continuada em ciência de dados, IA generativa e IA agêntica para pesquisadores e analistas, incluindo trilhas de aprendizado adaptativas, hackathons internos e parcerias com universidades.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Demanda por inteligência baseada em evidências</span>
+                                Demandas crescentes de órgãos governamentais e da sociedade por dados e análises baseadas em evidências para formulação de políticas públicas agropecuárias e ambientais, sem que a Embrapa disponha de fluxos ágeis de produção de inteligência.
+                            </td>
+                            <td>
+                                <span class="cell-title">Painéis de inteligência estratégica com IA</span>
+                                Implementar painéis de inteligência estratégica (dashboards analíticos) alimentados por IA, que integrem dados de PD&I, dados socioeconômicos e ambientais para subsidiar, em tempo quase real, a formulação de políticas públicas e decisões de investimento.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Riscos de segurança, privacidade e ética em IA</span>
+                                Riscos associados à segurança da informação, à privacidade (LGPD) e à ética no uso de IA em pesquisa agropecuária, sobretudo diante do avanço de modelos generativos e do uso de dados sensíveis de produtores e territórios.
+                            </td>
+                            <td>
+                                <span class="cell-title">Framework de IA Responsável e Segurança de Dados</span>
+                                Estabelecer um framework de IA Responsável com protocolos de governança ética, avaliação de vieses algorítmicos, anonimização de dados e conformidade regulatória (LGPD, Marco Legal da IA), integrado ao Programa Corporativo de Governança de Dados.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-9">ODS 9</span>
+                <span class="ods-tag ods-4">ODS 4</span>
+                <span class="ods-tag ods-17">ODS 17</span>
+            </div>
+        </div>
+
+        <!-- ===== VERTENTE 02 – OE08 ===== -->
+        <div class="vertente-card v-oe08-2">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 02</span>
+                <h3>Plataformas Digitais Integradas e Interoperáveis</h3>
+            </div>
+            <div class="vertente-description">
+                Desenvolver serviços em plataformas digitais integradas e interoperáveis visando agilizar e qualificar a gestão de processos internos.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Sistemas legados não integrados</span>
+                                Multiplicidade de sistemas legados e plataformas não integradas (gestão de projetos, patrimônio, RH, publicações, laboratórios), gerando retrabalho, inconsistências e lentidão nos processos administrativos e de PD&I.
+                            </td>
+                            <td>
+                                <span class="cell-title">Camada de integração por APIs e microsserviços</span>
+                                Projetar e implantar uma camada de integração baseada em APIs abertas e microsserviços que conecte os principais sistemas corporativos, eliminando entradas duplicadas e habilitando fluxos automatizados de ponta a ponta.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Experiência do usuário fragmentada</span>
+                                Experiência do usuário (UX) fragmentada e pouco intuitiva nas ferramentas digitais internas, dificultando a adesão dos empregados e comprometendo a produtividade.
+                            </td>
+                            <td>
+                                <span class="cell-title">Portal unificado de serviços digitais</span>
+                                Criar um portal unificado de serviços digitais (single front-end) com design centrado no usuário, autenticação única (SSO), assistentes virtuais inteligentes e personalização por perfil funcional.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Baixa interoperabilidade com sistemas externos</span>
+                                Baixa interoperabilidade com sistemas de parceiros, órgãos de fomento e plataformas governamentais (SICONV, gov.br, plataformas de dados abertos), dificultando a prestação de contas e a colaboração interinstitucional.
+                            </td>
+                            <td>
+                                <span class="cell-title">Padrões abertos e conectores interinstitucionais</span>
+                                Adotar padrões abertos de interoperabilidade (ePING, OpenAPI, FAIR data principles) e desenvolver conectores padronizados para troca fluida de dados com instituições parceiras e plataformas de governo.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Fluxos manuais e baseados em papel</span>
+                                Processos internos ainda fortemente baseados em documentos físicos e fluxos manuais de aprovação, acarretando morosidade, dificuldade de rastreabilidade e baixa eficiência operacional.
+                            </td>
+                            <td>
+                                <span class="cell-title">Automação inteligente de processos (RPA + IA)</span>
+                                Implementar automação inteligente de processos (RPA + IA) nos fluxos administrativos críticos — compras, viagens, contratos e acompanhamento de projetos — com rastreabilidade completa e indicadores em tempo real.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Infraestrutura de TI heterogênea entre Unidades</span>
+                                Infraestrutura de TI heterogênea entre as Unidades Descentralizadas, com diferentes níveis de maturidade digital, criando "ilhas tecnológicas" que impedem a padronização e a escala de soluções corporativas.
+                            </td>
+                            <td>
+                                <span class="cell-title">Consolidação em modelo híbrido (data center + nuvem)</span>
+                                Consolidar a infraestrutura de TI em modelo híbrido (data center institucional + nuvem pública gerenciada), com provisionamento padronizado, orquestração centralizada e políticas de segurança uniformes para 100% das Unidades até 2030.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-9">ODS 9</span>
+                <span class="ods-tag ods-16">ODS 16</span>
+                <span class="ods-tag ods-17">ODS 17</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!--  OE 09 – FORTALECIMENTO E MODERNIZAÇÃO INSTITUCIONAL               -->
+    <!-- ================================================================== -->
+    <section class="oe-section">
+        <div class="oe-header oe09">
+            <div class="oe-icon">&#127793;</div>
+            <h2>OE 09 – Fortalecimento e Modernização Institucional</h2>
+        </div>
+        <div class="oe-description">
+            Estabelecer estratégias para uma transição cultural que garanta a modernização institucional, por meio do fortalecimento da rede Embrapa, da valorização das pessoas e das novas formas de interação nos ecossistemas de inovação.
+        </div>
+
+        <!-- ===== VERTENTE 01 – OE09 ===== -->
+        <div class="vertente-card v-oe09-1">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 01</span>
+                <h3>Cultura de Embrapa Única</h3>
+            </div>
+            <div class="vertente-description">
+                Fortalecer a cultura de Embrapa Única visando a conexão entre os processos organizacionais e as entregas de valor e impacto, por meio de colaboração organizacional, agilidade nos processos, fortalecimento de parcerias internas, aprimoramento de infraestruturas e captação de recursos.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Fragmentação cultural entre Unidades</span>
+                                Cultura organizacional historicamente fragmentada entre Unidades, com identidades locais que se sobrepõem à identidade corporativa, dificultando a cooperação em rede e a alocação estratégica de competências.
+                            </td>
+                            <td>
+                                <span class="cell-title">Plataforma de matchmaking de competências com IA</span>
+                                Desenvolver uma plataforma interna de matchmaking de competências e ativos, apoiada por IA, que identifique sinergias entre pesquisadores de diferentes Unidades e sugira equipes multidisciplinares para desafios prioritários.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Morosidade nos processos organizacionais</span>
+                                Complexidade e morosidade dos processos organizacionais que geram gargalos na execução de projetos de PD&I e na resposta a demandas urgentes do setor produtivo e do governo.
+                            </td>
+                            <td>
+                                <span class="cell-title">Redesenho ágil e lean dos processos de PD&I</span>
+                                Mapear e redesenhar os processos críticos de PD&I utilizando metodologias ágeis e lean, definindo indicadores de ciclo (lead time) e estabelecendo metas de redução de tempo de tramitação orientadas por dados.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Subutilização de infraestrutura de pesquisa</span>
+                                Subutilização da infraestrutura de pesquisa (laboratórios, campos experimentais, equipamentos de alto custo) em diversas Unidades, enquanto outras enfrentam escassez, gerando ineficiência na alocação de recursos.
+                            </td>
+                            <td>
+                                <span class="cell-title">Sistema de compartilhamento de infraestruturas</span>
+                                Criar um sistema corporativo de compartilhamento e reserva de infraestruturas e equipamentos de pesquisa, com visibilidade em tempo real de disponibilidade, custos e condições de uso em escala nacional.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Dependência excessiva do Tesouro Nacional</span>
+                                Dependência excessiva de recursos do Tesouro Nacional, em cenário de crescentes restrições orçamentárias, ameaçando a continuidade e a escala de projetos estratégicos de longo prazo.
+                            </td>
+                            <td>
+                                <span class="cell-title">Unidade de inteligência de captação de recursos</span>
+                                Estruturar uma unidade de inteligência de captação que monitore editais nacionais e internacionais, fundos setoriais, mecanismos de blended finance e oportunidades de parceria público-privada, diversificando as fontes de financiamento.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Dificuldade de mensurar impacto integrado</span>
+                                Dificuldade de mensurar e comunicar de forma integrada o valor e o impacto das entregas da Embrapa para a sociedade, limitando o reconhecimento institucional e o poder de negociação por recursos.
+                            </td>
+                            <td>
+                                <span class="cell-title">Sistema integrado de medição de impacto</span>
+                                Implementar um sistema integrado de medição de impacto (econômico, social, ambiental e científico) com indicadores padronizados, vinculado ao ciclo de planejamento e reportado em painéis públicos.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-9">ODS 9</span>
+                <span class="ods-tag ods-16">ODS 16</span>
+                <span class="ods-tag ods-17">ODS 17</span>
+            </div>
+        </div>
+
+        <!-- ===== VERTENTE 02 – OE09 ===== -->
+        <div class="vertente-card v-oe09-2">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 02</span>
+                <h3>ESG e Conduta Empresarial Responsável</h3>
+            </div>
+            <div class="vertente-description">
+                Ampliar estratégias para fortalecer a adoção de princípios Ambiental, Social e Governança (ESG) e Conduta Empresarial Responsável (CER) no macroprocesso de inovação da Embrapa e contribuir com dados, informações, conhecimentos e soluções em atenção a desafios nacionais e globais de sustentabilidade.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Pressão por conformidade ESG nas cadeias agropecuárias</span>
+                                Crescente pressão de mercados internacionais, agências de financiamento e sociedade por rastreabilidade e comprovação de conformidade ESG nas cadeias agropecuárias brasileiras, criando demanda por soluções baseadas em ciência.
+                            </td>
+                            <td>
+                                <span class="cell-title">Ferramentas de mensuração e certificação ESG</span>
+                                Desenvolver metodologias e ferramentas digitais de mensuração e certificação ESG para cadeias agropecuárias, interoperáveis com padrões internacionais (ISSB, CSRD, TNFD), com base nos dados e modelos da Embrapa.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Ausência de indicadores ASG na gestão de PD&I</span>
+                                Ausência de um sistema corporativo que integre indicadores ASG ao ciclo de gestão de projetos de PD&I, dificultando a avaliação da contribuição da pesquisa para os ODS e para metas climáticas nacionais (NDC).
+                            </td>
+                            <td>
+                                <span class="cell-title">Indicadores ESG nativos no portfólio de projetos</span>
+                                Incorporar indicadores ESG nativos no sistema de gestão de portfólios, de modo que cada projeto avalie, desde a prospecção, sua contribuição para metas ambientais, sociais e de governança, alimentando relatórios integrados.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Risco de descontinuidade do Programa ESG na Prática</span>
+                                Oportunidade do Programa Embrapa ESG na Prática (2025) de ampliar a cultura de sustentabilidade, mas com risco de permanecer como iniciativa pontual sem internalização nos processos rotineiros.
+                            </td>
+                            <td>
+                                <span class="cell-title">Institucionalização do ESG no modelo de gestão</span>
+                                Escalar o Programa ESG na Prática para todas as Unidades, transformando-o em componente permanente do modelo de gestão, com metas integradas ao PDI de gestores, ao sistema de reconhecimento e ao planejamento orçamentário.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Contribuição insuficiente para políticas climáticas</span>
+                                Necessidade de a Embrapa contribuir de forma mais estruturada com dados e modelagem para políticas de mitigação e adaptação às mudanças climáticas, dado o papel central da agricultura nas emissões e na captura de carbono.
+                            </td>
+                            <td>
+                                <span class="cell-title">Observatório de sustentabilidade agropecuária</span>
+                                Criar um observatório alimentado por sensoriamento remoto, modelos climáticos e dados de campo que gere cenários prospectivos e subsidie decisões sobre uso da terra, emissões de GEE e créditos de carbono.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Risco reputacional e de integridade em PD&I</span>
+                                Risco reputacional e regulatório crescente associado a falhas de conduta em pesquisa (integridade científica, conflitos de interesse, uso ético de recursos genéticos e dados), em ambiente de maior escrutínio público.
+                            </td>
+                            <td>
+                                <span class="cell-title">Programa de compliance e integridade em PD&I</span>
+                                Implantar programa de compliance com canal de denúncia independente, due diligence de parceiros, treinamento periódico e auditoria ética, alinhado aos princípios de CER da OCDE e melhores práticas de integridade científica.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-13">ODS 13</span>
+                <span class="ods-tag ods-15">ODS 15</span>
+                <span class="ods-tag ods-16">ODS 16</span>
+                <span class="ods-tag ods-17">ODS 17</span>
+            </div>
+        </div>
+
+        <!-- ===== VERTENTE 03 – OE09 ===== -->
+        <div class="vertente-card v-oe09-3">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 03</span>
+                <h3>Novos Modelos de Parcerias, Negócios e Transferência de Tecnologia</h3>
+            </div>
+            <div class="vertente-description">
+                Estabelecer novos modelos de parcerias, negócios e transferência de tecnologia focados na co-criação para construção de saberes, no intercâmbio de conhecimento e na atração de investimentos e inovação a fim de compartilhar os riscos e promover agilidade no desenvolvimento de soluções para a agricultura.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Rigidez dos instrumentos jurídicos de parceria</span>
+                                Modelo tradicional centrado em contratos bilaterais de longo prazo, com instrumentos jurídicos rígidos que não acompanham a velocidade e a dinâmica dos ecossistemas de inovação aberta.
+                            </td>
+                            <td>
+                                <span class="cell-title">Portfólio de instrumentos jurídicos flexíveis</span>
+                                Desenvolver instrumentos modulares (sandbox de inovação, acordos de co-desenvolvimento ágeis, termos de uso de dados, licenças open innovation) que reduzam o tempo de formalização e permitam múltiplas modalidades de parceria.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Baixa integração com ecossistema agrotech</span>
+                                Baixa integração com startups agrotechs, hubs de inovação e venture capital, limitando a velocidade de escalabilidade das tecnologias desenvolvidas pela Embrapa.
+                            </td>
+                            <td>
+                                <span class="cell-title">Programa de inovação aberta com startups</span>
+                                Estruturar um programa corporativo de inovação aberta (corporate venturing) com chamadas recorrentes, aceleração conjunta e mecanismos de licenciamento ágil, posicionando a Embrapa como hub de referência no ecossistema agrotech.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Dificuldade de valoração de ativos intelectuais</span>
+                                Dificuldade de valoração e precificação dos ativos intelectuais (cultivares, processos, softwares, dados), resultando em negociações longas e subvalorização do portfólio tecnológico.
+                            </td>
+                            <td>
+                                <span class="cell-title">Metodologias padronizadas de valoração de intangíveis</span>
+                                Implantar metodologias padronizadas combinando abordagens de mercado, renda e custo, apoiadas por benchmarks internacionais, e capacitar o NIT para negociações estratégicas de propriedade intelectual.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Potencial inexplorado de negócios digitais</span>
+                                Potencial inexplorado de modelos de negócios baseados em dados e serviços digitais (data-as-a-service, modelos preditivos como serviço) como nova fonte de receita e impacto, complementar ao licenciamento tradicional.
+                            </td>
+                            <td>
+                                <span class="cell-title">Catálogo de serviços digitais baseados em dados</span>
+                                Criar um catálogo de serviços digitais (APIs de previsão de safra, modelos de recomendação, índices de sustentabilidade) com modelos de negócio escaláveis (freemium, assinatura, revenue-sharing) voltados ao setor produtivo.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Lacuna na co-criação com o campo</span>
+                                Lacuna na co-criação com agricultores, extensionistas e comunidades locais, distanciando as soluções tecnológicas das realidades e necessidades do campo, especialmente da agricultura familiar.
+                            </td>
+                            <td>
+                                <span class="cell-title">Living labs rurais e redes sociotécnicas</span>
+                                Implantar plataformas de co-criação participativa (living labs rurais) que integrem produtores, extensionistas, cooperativas e pesquisadores desde a prospecção de demandas até a validação em campo.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-2">ODS 2</span>
+                <span class="ods-tag ods-9">ODS 9</span>
+                <span class="ods-tag ods-17">ODS 17</span>
+            </div>
+        </div>
+
+        <!-- ===== VERTENTE 04 – OE09 ===== -->
+        <div class="vertente-card v-oe09-4">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 04</span>
+                <h3>Governança Flexível e Orientada por Missões</h3>
+            </div>
+            <div class="vertente-description">
+                Promover a transição de estruturas organizacionais verticais e fragmentadas para modelos de governança flexíveis, orientados por missões sistêmicas e fundamentos de excelência na gestão pública.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Estrutura hierárquica limitante</span>
+                                Estrutura hierárquica e departamentalizada que dificulta respostas rápidas a desafios transdisciplinares e multiterritoriais, como mudanças climáticas, segurança alimentar e transição energética.
+                            </td>
+                            <td>
+                                <span class="cell-title">Governança por missões (mission-oriented)</span>
+                                Pilotar modelo de governança em que equipes transversais de múltiplas Unidades enfrentem desafios estratégicos com autonomia, metas claras e prazo definido, mantendo a prestação de contas.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Centralização decisória excessiva</span>
+                                Processos decisórios excessivamente centralizados na Sede, gerando gargalos e limitando a capacidade de resposta local das Unidades frente a oportunidades e demandas regionais.
+                            </td>
+                            <td>
+                                <span class="cell-title">Framework de delegação de autoridade progressiva</span>
+                                Implementar delegação progressiva apoiada por indicadores de maturidade em gestão, ampliando a autonomia operacional das Unidades e mantendo governança centralizada nos temas estratégicos e de conformidade.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Dificuldade de atrair e reter talentos inovadores</span>
+                                Dificuldade de atrair e reter talentos de perfil inovador e digital em uma estrutura de carreira pública com pouca flexibilidade, num mercado cada vez mais competitivo.
+                            </td>
+                            <td>
+                                <span class="cell-title">Mecanismos diferenciados de atração e retenção</span>
+                                Propor programas de residência em PD&I, sabbatical reverso (profissionais do mercado na Embrapa) e trilhas de carreira dual (técnica e gerencial) com reconhecimento e incentivos associados.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Manutenção da excelência em governança (SEST)</span>
+                                Necessidade de alinhar continuamente a gestão aos fundamentos de excelência em gestão pública (MEGP) e manter o grau de excelência recém-alcançado em todos os indicadores de governança da SEST.
+                            </td>
+                            <td>
+                                <span class="cell-title">Sistema de melhoria contínua com benchmarking</span>
+                                Desenvolver ciclos PDCA automatizados, com autoavaliações periódicas, benchmarking com instituições congêneres (CSIRO, INRAE, CGIAR) e planos de ação integrados ao planejamento estratégico.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Ausência de cultura consolidada de gestão de riscos</span>
+                                Ausência de cultura consolidada de gestão de riscos integrada ao planejamento estratégico, expondo a Empresa a vulnerabilidades operacionais, financeiras, reputacionais e de compliance.
+                            </td>
+                            <td>
+                                <span class="cell-title">Enterprise Risk Management (ERM) corporativo</span>
+                                Implantar modelo de ERM com mapa de riscos dinâmico, comitê atuante, integração com tomada de decisão e analytics preditivo para antecipação de cenários adversos.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-9">ODS 9</span>
+                <span class="ods-tag ods-16">ODS 16</span>
+            </div>
+        </div>
+
+        <!-- ===== VERTENTE 05 – OE09 ===== -->
+        <div class="vertente-card v-oe09-5">
+            <div class="vertente-title-bar">
+                <span class="v-number">VERTENTE 05</span>
+                <h3>Bem-Estar, Inclusão e Alto Desempenho</h3>
+            </div>
+            <div class="vertente-description">
+                Promover um ambiente de bem-estar para as pessoas, que conecte inclusão, desenvolvimento e alto desempenho ao macroprocesso de inovação e à atuação colaborativa.
+            </div>
+            <div class="vertente-table-wrapper">
+                <table class="vertente-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Problema / Oportunidade</th>
+                            <th>Desafio para Inovação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="row-num">1</span></td>
+                            <td>
+                                <span class="cell-title">Desafio intergeracional no quadro funcional</span>
+                                Envelhecimento do quadro funcional e ingresso massivo de novos empregados (concurso 2025), criando desafio de gestão do conhecimento intergeracional e de integração cultural entre perfis distintos.
+                            </td>
+                            <td>
+                                <span class="cell-title">Programa de mentoria reversa e gestão do conhecimento</span>
+                                Implementar programa em que profissionais experientes transfiram saberes tácitos enquanto recém-ingressos compartilhem competências digitais, com metas, ferramentas e indicadores de efetividade.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">2</span></td>
+                            <td>
+                                <span class="cell-title">Indicadores preocupantes de saúde mental</span>
+                                Indicadores preocupantes de saúde mental e bem-estar no trabalho (estresse, burnout), agravados pela intensificação do trabalho remoto e pelas pressões por produtividade em cenário de restrição de quadro.
+                            </td>
+                            <td>
+                                <span class="cell-title">Programa abrangente de saúde integral</span>
+                                Criar programa de saúde integral e bem-estar com monitoramento contínuo do clima organizacional, apoio psicossocial, flexibilidade na organização do trabalho e formação de lideranças em gestão humanizada.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">3</span></td>
+                            <td>
+                                <span class="cell-title">Oportunidade da nova Política de DEI</span>
+                                Aprovação da Política de Diversidade, Equidade e Inclusão (dez/2025) e adesão ao Pacto das Estatais pela DEI, gerando oportunidade de institucionalizar práticas inclusivas, mas com risco de baixa efetividade sem ações concretas.
+                            </td>
+                            <td>
+                                <span class="cell-title">Plano de ação DEI com metas mensuráveis</span>
+                                Operacionalizar a Política de DEI com metas quantificáveis (representatividade, equidade salarial, acessibilidade), indicadores integrados à gestão de pessoas e mecanismos de escuta ativa e accountability.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">4</span></td>
+                            <td>
+                                <span class="cell-title">Sistema de desempenho burocrático e desconectado</span>
+                                Modelo de avaliação de desempenho percebido como burocrático e desconectado das entregas de impacto, gerando desmotivação e desalinhamento entre esforço individual e resultados institucionais.
+                            </td>
+                            <td>
+                                <span class="cell-title">Gestão de desempenho contínua e orientada a valor</span>
+                                Redesenhar o sistema para modelo contínuo baseado em competências e entregas de valor (OKRs), com feedback frequente, reconhecimento por contribuição coletiva e conexão com oportunidades de desenvolvimento.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><span class="row-num">5</span></td>
+                            <td>
+                                <span class="cell-title">Lacunas em competências emergentes</span>
+                                Lacunas significativas em competências emergentes (pensamento sistêmico, liderança adaptativa, comunicação científica, habilidades digitais), essenciais para os desafios estratégicos da Embrapa.
+                            </td>
+                            <td>
+                                <span class="cell-title">Universidade corporativa digital da Embrapa</span>
+                                Estruturar universidade corporativa digital com trilhas personalizadas, microlearning, aprendizagem experiencial e parcerias com plataformas globais, assegurando capacitação de pelo menos 30% do quadro em competências digitais até 2030.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="ods-bar">
+                <span class="label">ODS vinculados:</span>
+                <span class="ods-tag ods-4">ODS 4</span>
+                <span class="ods-tag ods-5">ODS 5</span>
+                <span class="ods-tag ods-9">ODS 9</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NOTA DE RODAPÉ ===== -->
+    <div class="footer-note">
+        <strong>Nota:</strong> As propostas acima foram formuladas em alinhamento com o VII Plano Diretor da Embrapa (PDE), o Plano de Negócios 2026, os ODS vinculados, os compromissos compartilhados e o contexto institucional atual — incluindo o Programa ESG na Prática (2025), a Política de Diversidade, Equidade e Inclusão (dez/2025), o nível de excelência alcançado nos indicadores da SEST (jan/2026) e o ingresso de novos empregados via concurso de 2025. Os campos de <em>Problema/Oportunidade</em> e <em>Desafio para Inovação</em> podem ser refinados a partir da contribuição dos líderes dos compromissos compartilhados e dos gestores das Unidades.
+    </div>
+
+</div>
+
+</body>
+</html>
